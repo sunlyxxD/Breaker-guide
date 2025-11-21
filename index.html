@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>วิธีตรวจสอบตู้เบรกเกอร์</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Prompt', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 20px;
+            min-height: 100vh;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        
+        h1 {
+            text-align: center;
+            color: #2d3748;
+            font-size: 32px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .subtitle {
+            text-align: center;
+            color: #718096;
+            font-size: 18px;
+            margin-bottom: 40px;
+            font-weight: 400;
+        }
+        
+        .step-container {
+            margin-bottom: 40px;
+        }
+        
+        .step-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 10px;
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .step-number {
+            background: white;
+            color: #667eea;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            margin-right: 15px;
+            font-weight: 700;
+        }
+        
+        .breaker-box {
+            background: #e2e8f0;
+            border: 4px solid #4a5568;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+        }
+        
+        .breaker-switches {
+            display: flex;
+            justify-content: space-around;
+            margin-top: 20px;
+        }
+        
+        .switch-group {
+            text-align: center;
+        }
+        
+        .switch-label {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            padding: 8px;
+            border-radius: 5px;
+        }
+        
+        .label-correct {
+            background: #c6f6d5;
+            color: #22543d;
+        }
+        
+        .label-wrong {
+            background: #fed7d7;
+            color: #742a2a;
+        }
+        
+        .switch {
+            width: 60px;
+            height: 120px;
+            background: white;
+            border: 3px solid #2d3748;
+            border-radius: 10px;
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .switch-toggle {
+            width: 50px;
+            height: 50px;
+            background: #4a5568;
+            border-radius: 8px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            transition: all 0.3s;
+        }
+        
+        .toggle-up {
+            top: 5px;
+            background: #48bb78;
+        }
+        
+        .toggle-middle {
+            top: 35px;
+            background: #ed8936;
+        }
+        
+        .toggle-down {
+            top: 65px;
+            background: #f56565;
+        }
+        
+        .arrow-instruction {
+            margin: 30px 0;
+            text-align: center;
+        }
+        
+        .arrow {
+            font-size: 60px;
+            color: #667eea;
+            margin: 20px 0;
+            animation: bounce 1s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .instruction-text {
+            font-size: 20px;
+            color: #2d3748;
+            font-weight: 500;
+            background: #fef5e7;
+            padding: 15px;
+            border-radius: 10px;
+            border-left: 5px solid #f39c12;
+        }
+        
+        .reset-demo {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            margin: 30px 0;
+        }
+        
+        .reset-step {
+            text-align: center;
+        }
+        
+        .reset-arrow {
+            font-size: 40px;
+            color: #667eea;
+        }
+        
+        .warning-box {
+            background: #fff5f5;
+            border: 3px solid #fc8181;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .warning-header {
+            color: #c53030;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .warning-icon {
+            font-size: 30px;
+            margin-right: 10px;
+        }
+        
+        .tip-box {
+            background: #f0fff4;
+            border: 3px solid #68d391;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .tip-header {
+            color: #22543d;
+            font-size: 22px;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .tip-icon {
+            font-size: 30px;
+            margin-right: 10px;
+        }
+        
+        ul {
+            margin-left: 20px;
+            margin-top: 10px;
+        }
+        
+        li {
+            margin: 10px 0;
+            font-size: 18px;
+            color: #2d3748;
+            font-weight: 400;
+        }
+        
+        .location-guide {
+            background: #ebf8ff;
+            border: 3px solid #4299e1;
+            border-radius: 10px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .location-header {
+            color: #2c5282;
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🔌 วิธีตรวจสอบตู้เบรกเกอร์</h1>
+        <p class="subtitle">คู่มือฉบับเข้าใจง่าย สำหรับผู้ใช้ไฟทั่วไป</p>
+        
+        <!-- Location Guide -->
+        <div class="location-guide">
+            <div class="location-header">📍 ตู้เบรกเกอร์อยู่ที่ไหน?</div>
+            <ul>
+                <li><strong>ตู้สีเทา</strong> หรือสีขาว ที่มีสวิตช์เยอะๆ</li>
+                <li>หรือที่เข้าใจกันว่า <strong>ตู้ไฟ</strong> อาจอยู่ใกล้ประตูบ้านหรือห้องใต้บันได</li>
+            </ul>
+        </div>
+        
+        <!-- Step 1 -->
+        <div class="step-container">
+            <div class="step-header">
+                <div class="step-number">1</div>
+                <div>ดูตำแหน่งสวิตช์(เบรกเกอร์) ภายในตู้</div>
+            </div>
+            
+            <div class="breaker-box">
+                <div style="text-align: center; font-size: 18px; font-weight: 600; color: #2d3748; margin-bottom: 20px;">
+                    เปิดฝาตู้ แล้วดูสวิตช์ทุกตัว
+                </div>
+                
+                <div class="breaker-switches">
+                    <div class="switch-group">
+                        <div class="switch-label label-correct">✅ ปกติ</div>
+                        <div class="switch">
+                            <div class="switch-toggle toggle-up"></div>
+                        </div>
+                        <div style="margin-top: 10px; color: #22543d; font-weight: 600;">ขึ้น (ON)</div>
+                    </div>
+                    
+                    <div class="switch-group">
+                        <div class="switch-label label-wrong">⚠️ ผิดปกติ</div>
+                        <div class="switch">
+                            <div class="switch-toggle toggle-middle"></div>
+                        </div>
+                        <div style="margin-top: 10px; color: #c05621; font-weight: 600;">กลางๆ</div>
+                    </div>
+                    
+                    <div class="switch-group">
+                        <div class="switch-label label-wrong">❌ ผิดปกติ</div>
+                        <div class="switch">
+                            <div class="switch-toggle toggle-down"></div>
+                        </div>
+                        <div style="margin-top: 10px; color: #742a2a; font-weight: 600;">ลง (OFF)</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="instruction-text">
+                💡 ถ้าเจอสวิตช์ตัวไหน <strong>อยู่กลางๆ</strong> หรือ <strong>ลง</strong> = มีปัญหา!
+            </div>
+        </div>
+        
+        <!-- Step 2 -->
+        <div class="step-container">
+            <div class="step-header">
+                <div class="step-number">2</div>
+                <div>รีเซ็ตสวิตช์</div>
+            </div>
+            
+            <div class="reset-demo">
+                <div class="reset-step">
+                    <div class="switch">
+                        <div class="switch-toggle toggle-middle"></div>
+                    </div>
+                    <div style="margin-top: 10px; font-weight: 600;">เจอสวิตช์กลางๆ</div>
+                </div>
+                
+                <div class="reset-arrow">👉</div>
+                
+                <div class="reset-step">
+                    <div class="switch">
+                        <div class="switch-toggle toggle-down"></div>
+                    </div>
+                    <div style="margin-top: 10px; font-weight: 600; color: #c53030;">1. ดันลงให้สุด</div>
+                </div>
+                
+                <div class="reset-arrow">👉</div>
+                
+                <div class="reset-step">
+                    <div class="switch">
+                        <div class="switch-toggle toggle-up"></div>
+                    </div>
+                    <div style="margin-top: 10px; font-weight: 600; color: #22543d;">2. ยกขึ้น (ดังคลิ๊ก!)</div>
+                </div>
+            </div>
+            
+            <div class="instruction-text">
+                🔊 จะได้ยินเสียง "คลิ๊ก" เมื่อยกสวิตช์ขึ้น
+            </div>
+        </div>
+        
+        <!-- Step 3 -->
+        <div class="step-container">
+            <div class="step-header">
+                <div class="step-number">3</div>
+                <div>ทดสอบไฟ</div>
+            </div>
+            
+            <div class="tip-box">
+                <div class="tip-header">
+                    <span class="tip-icon">💡</span>
+                    <span>ลองเปิดไฟในบ้าน</span>
+                </div>
+                <ul>
+                    <li>ถ้าไฟกลับมา = <strong style="color: #22543d;">เรียบร้อย!</strong> ✅</li>
+                    <li>ถ้าไฟยังไม่มา หรือสวิตช์กระโดดลงอีก = ไปขั้นตอนที่ 4</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Step 4 -->
+        <div class="step-container">
+            <div class="step-header">
+                <div class="step-number">4</div>
+                <div>ถ้าสวิตช์กระโดดลงอีก</div>
+            </div>
+            
+            <div class="warning-box">
+                <div class="warning-header">
+                    <span class="warning-icon">⚠️</span>
+                    <span>แปลว่ามีปัญหาไฟฟ้าในบ้าน</span>
+                </div>
+                <ul>
+                    <li><strong>ปิดเครื่องใช้ไฟทุกตัว</strong> (แอร์ ตู้เย็น ทีวี หม้อหุงข้าว ฯลฯ)</li>
+                    <li>ถอดปลั๊กเครื่องใช้ไฟฟ้าออก</li>
+                    <li>ลองยกสวิตช์ขึ้นอีกครั้ง</li>
+                    <li>ถ้า<strong>ยังกระโดดลงอีก</strong> = ต้องให้ช่างไปตรวจ</li>
+                </ul>
+            </div>
+            
+            <div class="arrow-instruction">
+                <div class="arrow">⬇️</div>
+                <div class="instruction-text">
+                    📞 <strong>แจ้งช่างไฟฟ้าที่ท่านรู้จัก</strong> เพื่อนัดหมายให้ช่างไฟฟ้าไปตรวจสอบ
+                </div>
+            </div>
+        </div>
+        
+        <!-- Warning -->
+        <div class="warning-box" style="margin-top: 40px;">
+            <div class="warning-header">
+                <span class="warning-icon">🚫</span>
+                <span>ข้อควรระวัง</span>
+            </div>
+            <ul>
+                <li><strong>อย่าลองยกสวิตช์ซ้ำๆ</strong> หลายครั้ง (อันตราย!)</li>
+                <li>อย่าเปิดฝาตู้ตอนฝนตก(หากตู้อยู่ภายนอกบ้าน) หรือขณะมือเปียก</li>
+                <li><strong>***การไฟฟ้าไม่รับผิดชอบใดๆ ต่อความเสียหายที่เกิดขึ้นเนื่องจากอุปกรณ์หลังมิเตอร์ทั้งหมดอยู่ในความดูแลของผู้ใช้ไฟฟ้า</strong></li>
+                <li>ถ้าไม่แน่ใจ = <strong>อย่าทำเอง โทรหาช่างไฟฟ้าผู้เชี่ยวชาญ!</strong></li>
+            </ul>
+        </div>
+        
+    </div>
+</body>
+</html>
